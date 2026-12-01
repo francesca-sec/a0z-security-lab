@@ -1,0 +1,9 @@
+# Ambiente virtual
+.venv/
+
+# Cache do Python
+__pycache__/
+*.py[cod]
+
+# Arquivo de backup do analisador
+ferramentas/src/analisador_backup_antes_testes.py

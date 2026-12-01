@@ -1,0 +1,35 @@
+2026-11-24 11:03:40 | LOGIN_SUCCESS | usuario=operador
+2026-11-24 11:05:11 | LOGIN_FAILED | usuario=operador
+2026-11-24 12:34:41 | LOGIN_SUCCESS | usuario=operador
+2026-11-24 12:43:06 | LOGIN_SUCCESS | usuario=operador
+2026-11-24 12:44:05 | LOGOUT | usuario=operador
+2026-11-24 13:11:17 | LOGIN_FAILED | usuario=operador
+2026-11-24 13:11:56 | LOGIN_FAILED | usuario=operador
+2026-11-24 13:12:02 | LOGIN_FAILED | usuario=operador
+2026-11-24 13:12:08 | LOGIN_FAILED | usuario=operador
+2026-11-24 13:12:17 | LOGIN_FAILED | usuario=operador
+2026-11-24 13:12:24 | LOGIN_FAILED | usuario=operador
+2026-11-24 13:53:23 | LOGIN_FAILED | usuario=operador | ip=127.0.0.1
+2026-11-24 14:06:25 | LOGIN_FAILED | usuario=operador | ip=127.0.0.1
+2026-11-24 14:06:42 | LOGIN_FAILED | usuario=ADMINISTRADOR | ip=127.0.0.1
+2026-11-24 14:06:50 | LOGIN_FAILED | usuario=TESTE | ip=127.0.0.1
+2026-11-24 14:07:16 | LOGIN_FAILED | usuario=VERIFICAR | ip=127.0.0.1
+2026-11-24 14:07:25 | LOGIN_FAILED | usuario=INDENTIFICAR | ip=127.0.0.1
+2026-11-24 14:30:07 | LOGIN_FAILED | usuario=operador | ip=127.0.0.1
+2026-11-24 14:30:14 | LOGIN_FAILED | usuario=TESTE | ip=127.0.0.1
+2026-11-24 14:30:24 | LOGIN_FAILED | usuario=ADMINISTRADOR | ip=127.0.0.1
+2026-11-24 14:30:36 | LOGIN_FAILED | usuario=SENHOR | ip=127.0.0.1
+2026-11-24 14:30:51 | LOGIN_FAILED | usuario=TRABALHADOR | ip=127.0.0.1
+2026-11-24 14:31:00 | LOGIN_FAILED | usuario=FUNCIONARIO | ip=127.0.0.1
+2026-11-24 14:31:09 | LOGIN_FAILED | usuario=COLABORADOR | ip=127.0.0.1
+2026-11-24 14:31:15 | LOGIN_FAILED | usuario=GERENTE | ip=127.0.0.1
+2026-11-24 14:31:22 | LOGIN_FAILED | usuario=CHEFE | ip=127.0.0.1
+2026-11-24 14:31:46 | LOGIN_FAILED | usuario=PATRÃO | ip=127.0.0.1
+2026-11-24 02:15:00 | LOGIN_FAILED | usuario=operador | ip=127.0.0.1
+2026-11-24 18:43:04 | LOGIN_SUCCESS | usuario=operador | ip=127.0.0.1
+2026-11-24 18:58:47 | LOGIN_FAILED | usuario=teste_operador | ip=127.0.0.1 | grupo_teste_senha=SENHA_A
+2026-11-24 21:28:10 | LOGIN_FAILED | usuario=teste_operador | ip=127.0.0.1 | grupo_teste_senha=SENHA_A
+2026-11-24 21:30:44 | LOGIN_FAILED | usuario=operador_teste | ip=127.0.0.1 | grupo_teste_senha=SENHA_A
+2026-11-24 21:31:06 | LOGIN_FAILED | usuario=gerente_teste | ip=127.0.0.1 | grupo_teste_senha=SENHA_A
+2026-11-24 21:31:22 | LOGIN_FAILED | usuario=suporte_teste | ip=127.0.0.1 | grupo_teste_senha=SENHA_A
+2026-11-24 21:31:43 | LOGIN_FAILED | usuario=financeiro_teste | ip=127.0.0.1 | grupo_teste_senha=SENHA_A

@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A0Z Security Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main>
+
+        <h1>A0Z SECURITY LAB</h1>
+
+        <p>Laboratório de Segurança Web</p>
+
+        <section>
+
+            <h2>Login</h2>
+
+            <form id="login-form">
+
+                <div>
+                    <label for="usuario">Usuário:</label>
+                    <input
+                        type="text"
+                        id="usuario"
+                        maxlength="50"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="senha">Senha:</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        maxlength="100"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit">ENTRAR</button>
+
+            </form>
+
+            <p id="mensagem-login" aria-live="polite"></p>
+
+        </section>
+
+        <section id="area-restrita" hidden>
+
+            <h2>Painel do Operador</h2>
+
+            <p>Acesso autorizado.</p>
+
+            <button type="button" id="logout">SAIR</button>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
