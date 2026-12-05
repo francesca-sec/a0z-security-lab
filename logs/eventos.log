@@ -33,3 +33,7 @@
 2026-11-24 21:31:06 | LOGIN_FAILED | usuario=gerente_teste | ip=127.0.0.1 | grupo_teste_senha=SENHA_A
 2026-11-24 21:31:22 | LOGIN_FAILED | usuario=suporte_teste | ip=127.0.0.1 | grupo_teste_senha=SENHA_A
 2026-11-24 21:31:43 | LOGIN_FAILED | usuario=financeiro_teste | ip=127.0.0.1 | grupo_teste_senha=SENHA_A
+2026-12-05 06:57:16 | LOGIN_SUCCESS | usuario=operador | ip=127.0.0.1
+2026-12-05 06:57:41 | LOGOUT | usuario=operador | ip=127.0.0.1
+2026-12-05 06:58:39 | LOGIN_FAILED | usuario=operador | ip=127.0.0.1
+2026-12-05 06:59:27 | LOGIN_SUCCESS | usuario=operador | ip=127.0.0.1
