@@ -1,65 +1,53 @@
 import unittest
 from datetime import datetime, timedelta
 
+from ferramentas.src.regras import detectar_incidente_correlacionado
 
-def detectar_incidente_correlacionado(registros):
-    """
-    Detecta 10 ou mais tentativas,
-    envolvendo pelo menos 3 contas diferentes,
-    com tentativa em horario incomum,
-    dentro de uma janela de 5 minutos.
-    """
 
-    for usuario, horario in registros:
-        inicio = horario - timedelta(minutes=5)
-
-        eventos_intervalo = [
-            (nome, data_hora)
-            for nome, data_hora in registros
-            if inicio <= data_hora <= horario
-        ]
-
-        contas_intervalo = {
-            nome for nome, data_hora in eventos_intervalo
-        }
-
-        horario_incomum = any(
-            data_hora.hour >= 22 or data_hora.hour < 6
-            for nome, data_hora in eventos_intervalo
-        )
-
-        if (
-            len(eventos_intervalo) >= 10
-            and len(contas_intervalo) >= 3
-            and horario_incomum
-        ):
-            return True
-
-    return False
+def criar_registros(horario_base, quantidade=10, usuarios=("operador", "administrador", "teste"), intervalo_segundos=20):
+    return [
+        (usuarios[i % len(usuarios)], horario_base + timedelta(seconds=i * intervalo_segundos))
+        for i in range(quantidade)
+    ]
 
 
 class TesteIncidenteCorrelacionado(unittest.TestCase):
 
     def test_detecta_incidente_com_tres_condicoes(self):
         horario_base = datetime(2026, 11, 25, 2, 0, 0)
+        registros = criar_registros(horario_base)
 
-        registros = [
-            ("operador", horario_base + timedelta(seconds=i * 20))
-            for i in range(4)
-        ]
+        self.assertTrue(detectar_incidente_correlacionado(registros))
 
-        registros += [
-            ("administrador", horario_base + timedelta(seconds=80)),
-            ("teste", horario_base + timedelta(seconds=100)),
-            ("operador", horario_base + timedelta(seconds=120)),
-            ("administrador", horario_base + timedelta(seconds=140)),
-            ("teste", horario_base + timedelta(seconds=160)),
-            ("operador", horario_base + timedelta(seconds=180)),
-        ]
+    def test_nao_detecta_menos_de_dez_tentativas(self):
+        horario_base = datetime(2026, 11, 25, 2, 0, 0)
+        registros = criar_registros(horario_base, quantidade=9)
 
-        resultado = detectar_incidente_correlacionado(registros)
+        self.assertFalse(detectar_incidente_correlacionado(registros))
 
-        self.assertTrue(resultado)
+    def test_nao_detecta_menos_de_tres_contas(self):
+        horario_base = datetime(2026, 11, 25, 2, 0, 0)
+        registros = criar_registros(
+            horario_base,
+            usuarios=("operador", "administrador")
+        )
+
+        self.assertFalse(detectar_incidente_correlacionado(registros))
+
+    def test_nao_detecta_em_horario_normal(self):
+        horario_base = datetime(2026, 11, 25, 10, 0, 0)
+        registros = criar_registros(horario_base)
+
+        self.assertFalse(detectar_incidente_correlacionado(registros))
+
+    def test_nao_detecta_tentativas_fora_da_janela_de_cinco_minutos(self):
+        horario_base = datetime(2026, 11, 25, 2, 0, 0)
+        registros = criar_registros(
+            horario_base,
+            intervalo_segundos=40
+        )
+
+        self.assertFalse(detectar_incidente_correlacionado(registros))
 
 
 if __name__ == "__main__":

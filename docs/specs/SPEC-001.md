@@ -1,212 +1,277 @@
 # SPEC-001 — A0Z Security Lab
 
-## Projeto
+## 1. Identificação do projeto
 
-Laboratório de Segurança Web
+**Nome:** A0Z Security Lab
+**Categoria:** Laboratório educacional de Segurança da Informação
+**Área de estudo:** Segurança Web, análise de logs e detecção de eventos
+**Foco de aprendizagem:** SOC (Security Operations Center)
+**Ambiente:** Local e controlado
+**Status:** Em desenvolvimento
 
-## Status
+## 2. Objetivo
 
-Em desenvolvimento
+Desenvolver e evoluir um laboratório local de Segurança da Informação para estudar mecanismos de autenticação, registro de eventos, análise de logs e identificação de comportamentos suspeitos.
 
-## Objetivo
+O projeto permite praticar conceitos relacionados à segurança de aplicações Web e à análise de eventos de segurança, utilizando Python, Flask e regras de detecção implementadas em código.
 
-Construir uma aplicação Web em ambiente controlado para estudar desenvolvimento Web e Segurança da Informação, permitindo analisar, identificar, documentar e corrigir vulnerabilidades de forma segura.
+## 3. Histórico e evolução
 
-## Escopo
+O A0Z Security Lab começou como uma aplicação Web educacional com interface de login, autenticação simulada e área restrita.
 
-O projeto será desenvolvido como um laboratório Web local e controlado.
+Durante sua evolução, a autenticação passou a ser processada no servidor utilizando Flask. Foram incorporados mecanismos de sessão, registro de eventos e ferramentas em Python para análise de logs.
 
-A aplicação terá inicialmente:
+Posteriormente, foram implementadas regras para identificar padrões associados a força bruta, Password Spraying, horários incomuns e correlação de eventos.
 
-* Interface de login;
-* Campos de usuário e senha;
-* Autenticação simulada para fins educacionais;
-* Área restrita simulada após autenticação;
-* JavaScript para comportamento da interface;
-* CSS para apresentação visual;
-* Documentação técnica das funcionalidades;
-* Análise de segurança da aplicação;
-* Identificação de vulnerabilidades em ambiente controlado;
-* Registro de evidências;
-* Recomendações e implementação de correções;
-* Relatório técnico final.
+A evolução transformou o projeto de uma aplicação Web inicial em um laboratório de estudo de conceitos aplicados à análise de segurança e à rotina de SOC.
 
-## Fora do escopo
+## 4. Escopo atual
 
-O projeto não terá como objetivo:
+O laboratório contempla:
 
-* Testar sistemas de terceiros;
-* Explorar sistemas sem autorização;
-* Realizar ataques contra ambientes reais;
-* Coletar credenciais de usuários reais;
-* Utilizar dados pessoais reais;
-* Realizar testes fora do ambiente controlado do laboratório.
+- Aplicação Web local com Flask.
+- Interface de autenticação utilizando HTML, CSS e JavaScript.
+- Processamento de autenticação no servidor.
+- Gerenciamento de sessões.
+- Registro de eventos de autenticação.
+- Armazenamento de eventos em arquivo de log.
+- Análise de registros utilizando Python.
+- Identificação de padrões suspeitos.
+- Classificação de eventos por severidade.
+- Correlação de eventos por endereço IP.
+- Testes automatizados das regras de detecção.
+- Documentação técnica e registro de evidências.
 
-## Tecnologias
+## 5. Fora do escopo
 
-### Front-end
+O projeto não tem como objetivo:
 
-* HTML5
-* CSS3
-* JavaScript
+- Testar sistemas de terceiros sem autorização.
+- Realizar ataques contra ambientes reais.
+- Coletar credenciais de usuários reais.
+- Utilizar informações pessoais reais.
+- Executar atividades fora do ambiente controlado.
+- Substituir uma plataforma SIEM de produção.
 
-### Ambiente
+## 6. Tecnologias utilizadas
 
-* Desenvolvimento local
-* Visual Studio Code
-* Navegador Web
+### Aplicação e análise
 
-### Controle de versão
+- Python 3.14.10
+- Flask 3.1.3
+- HTML5
+- CSS3
+- JavaScript
 
-* Git
-* GitHub
+### Testes
 
-### Documentação
+- unittest
+- pytest 9.2.0
 
-* Markdown
+### Desenvolvimento e documentação
 
-## Requisitos Funcionais
+- Git
+- GitHub
+- Markdown
+- Visual Studio Code
 
-### RF-001 — Exibir tela de login
+## 7. Arquitetura atual
 
-A aplicação deverá apresentar uma interface de login contendo campo de usuário, campo de senha e botão de entrada.
+### 7.1 Aplicação Web
 
-### RF-002 — Receber dados
+Responsável por receber solicitações de autenticação e gerenciar o acesso ao ambiente de laboratório.
 
-A aplicação deverá permitir que o usuário informe um nome de usuário e uma senha para a simulação de autenticação.
+Principais responsabilidades:
 
-### RF-003 — Validar campos
+- Receber dados de login.
+- Validar os campos recebidos.
+- Verificar credenciais configuradas por variáveis de ambiente.
+- Criar e encerrar sessões.
+- Registrar eventos de autenticação.
 
-A aplicação deverá verificar se os campos obrigatórios foram preenchidos antes de processar o formulário.
+### 7.2 Registro de eventos
 
-### RF-004 — Processar autenticação simulada
+Os eventos são armazenados no arquivo:
 
-A aplicação deverá possuir uma lógica de autenticação simulada, executada exclusivamente para fins educacionais no ambiente local.
+`logs/eventos.log`
 
-### RF-005 — Exibir resultado
+Os registros incluem informações como:
 
-A aplicação deverá informar ao usuário se a tentativa de autenticação simulada foi aceita ou rejeitada.
+- Data e horário.
+- Tipo de evento.
+- Usuário associado.
+- Endereço IP.
+- Marcador opcional de grupo de teste.
 
-### RF-006 — Área restrita simulada
+As senhas digitadas não são registradas.
 
-Após uma autenticação simulada válida, a aplicação deverá apresentar uma área restrita simulada do laboratório.
+### 7.3 Analisador de logs
 
-### RF-007 — Encerramento de acesso
+Implementado em Python, o analisador interpreta os registros existentes e aplica regras para identificar comportamentos suspeitos.
 
-A aplicação deverá permitir o encerramento da sessão simulada e o retorno à tela de login.
+O processamento atual é executado sob demanda, mediante execução do analisador.
 
-## Requisitos de Segurança
+### 7.4 Módulo de regras
 
-### RS-001 — Validação de entrada
+O arquivo `ferramentas/src/regras.py` concentra as funções responsáveis por:
 
-A aplicação deverá validar os dados fornecidos pelo usuário antes de processá-los, reduzindo o risco de entradas inválidas ou maliciosas.
+- Detecção de força bruta;
+- Detecção de Password Spraying;
+- Classificação de falhas por usuário;
+- Detecção de incidentes correlacionados.
 
-### RS-002 — Controle de acesso simulado
+A identificação de horários incomuns e de múltiplas contas associadas ao mesmo IP é realizada diretamente pelo `analisador.py`.
 
-A aplicação deverá controlar o acesso à área restrita simulada de acordo com o resultado da autenticação simulada.
+## 8. Regras de detecção implementadas
 
-## Critérios de Aceitação
+### 8.1 Força bruta (Brute Force)
 
-### CA-001 — Tela de login
+Identifica dez ou mais falhas de autenticação associadas ao mesmo endereço IP dentro de uma janela de cinco minutos.
 
-A aplicação deverá apresentar corretamente os campos de usuário, senha e o botão de entrada.
+### 8.2 Password Spraying
 
-### CA-002 — Validação
+Identifica tentativas distribuídas entre três ou mais contas distintas dentro de uma janela de cinco minutos, considerando o agrupamento por IP e marcador de grupo de teste.
 
-A aplicação deverá impedir o processamento do formulário quando os campos obrigatórios não forem preenchidos.
+### 8.3 Classificação de severidade por usuário
 
-### CA-003 — Autenticação simulada válida
+Classifica como:
 
-A aplicação deverá permitir o acesso à área restrita simulada quando forem utilizados os dados de autenticação definidos pelo laboratório.
+- **MEDIO:** cinco ou mais falhas do mesmo usuário dentro de cinco minutos.
+- **BAIXO:** quando o limite de falhas dentro da janela não é atingido.
 
-### CA-004 — Autenticação simulada inválida
+### 8.4 Horários incomuns
 
-A aplicação deverá rejeitar uma tentativa de autenticação simulada com dados inválidos.
+Identifica falhas de autenticação registradas antes das 06h ou a partir das 22h.
 
-### CA-005 — Controle de acesso simulado
+### 8.5 Múltiplas contas por IP
 
-A área restrita simulada deverá ser apresentada somente após uma autenticação simulada válida.
+Identifica endereços IP associados a três ou mais contas distintas nos registros analisados.
 
-### CA-006 — Encerramento
+Essa regra considera o histórico processado, sem limitar a associação a uma janela temporal.
 
-O usuário deverá conseguir encerrar a sessão simulada e retornar à tela de login.
+### 8.6 Correlação de eventos
 
-### CA-007 — Tratamento seguro de entrada
+Identifica uma possível ocorrência correlacionada quando são encontrados, no mesmo endereço IP e dentro de cinco minutos:
 
-Os dados fornecidos pelo usuário deverão ser tratados de acordo com os requisitos de segurança definidos nesta especificação.
+- Dez ou mais eventos.
+- Três ou mais contas distintas.
+- Pelo menos um evento em horário incomum.
 
-## Requisitos Não Funcionais
+## 9. Requisitos funcionais
 
-### RNF-001 — Execução local
+- **RF-001:** apresentar uma interface de autenticação.
+- **RF-002:** receber usuário e senha.
+- **RF-003:** validar os dados recebidos.
+- **RF-004:** processar autenticação no servidor.
+- **RF-005:** informar o resultado da autenticação.
+- **RF-006:** controlar o acesso por sessão.
+- **RF-007:** permitir encerramento da sessão.
+- **RF-008:** registrar eventos de autenticação.
+- **RF-009:** analisar registros armazenados.
+- **RF-010:** identificar padrões associados à força bruta.
+- **RF-011:** identificar padrões associados ao Password Spraying.
+- **RF-012:** identificar horários incomuns.
+- **RF-013:** identificar múltiplas contas associadas a um IP.
+- **RF-014:** classificar eventos por severidade.
+- **RF-015:** correlacionar eventos de segurança.
 
-A aplicação deverá ser executável em ambiente local para fins de desenvolvimento e testes.
+## 10. Requisitos de segurança
 
-### RNF-002 — Compatibilidade
+- **RS-001:** validar os dados recebidos pelo servidor.
+- **RS-002:** controlar o acesso à área restrita por sessão.
+- **RS-003:** manter credenciais de laboratório em variáveis de ambiente.
+- **RS-004:** não registrar senhas nos arquivos de log.
+- **RS-005:** utilizar dados fictícios no ambiente de testes.
+- **RS-006:** limitar o tamanho dos campos de entrada.
+- **RS-007:** manter o ambiente restrito ao uso educacional e controlado.
 
-A aplicação deverá funcionar em navegadores Web modernos.
+## 11. Requisitos não funcionais
 
-### RNF-003 — Separação de responsabilidades
+- **RNF-001:** permitir execução local.
+- **RNF-002:** manter separação entre interface, aplicação e ferramentas de análise.
+- **RNF-003:** manter organização dos arquivos.
+- **RNF-004:** permitir execução dos testes automatizados.
+- **RNF-005:** manter documentação técnica atualizada.
+- **RNF-006:** utilizar exclusivamente dados fictícios ou de laboratório.
+- **RNF-007:** manter compatibilidade com navegadores Web modernos.
+- **RNF-008:** permitir adaptação da interface a diferentes tamanhos de tela.
 
-HTML, CSS e JavaScript deverão permanecer organizados em arquivos separados.
-
-### RNF-004 — Responsividade
-
-A interface deverá adaptar-se adequadamente a diferentes tamanhos de tela.
-
-### RNF-005 — Organização
-
-O código e a documentação deverão manter uma estrutura organizada e compreensível.
-
-### RNF-006 — Dados de laboratório
-
-O projeto deverá utilizar exclusivamente dados fictícios ou de laboratório, sem utilização de informações pessoais reais.
-
-## Estrutura do Projeto
-
-### Aplicacao Web
-
-A aplicacao mantem a separacao entre estrutura, apresentacao e comportamento.
+## 12. Estrutura atual do projeto
 
 ```text
 a0z-security-lab/
-
+│
+├── docs/
+│   ├── evidencias/
+│   │   └── EVD-001-testes-autenticacao.md
+│   ├── relatorios/
+│   │   └── REL-001-relatorio-tecnico.md
+│   └── specs/
+│       ├── SPEC-001.md
+│       ├── plan.md
+│       └── tasks.md
+│
 ├── ferramentas/
 │   └── src/
 │       ├── index.html
 │       ├── style.css
-│       └── script.js
-```
-
-### Documentação e evidências
-
-Os arquivos relacionados à especificação, evidências e relatórios deverão permanecer organizados em suas respectivas áreas.
-
-```text
-a0z-security-lab/
-
-├── docs/
-│   ├── evidencias/
-│   ├── relatorios/
-│   └── specs/
-```
-a0z-security-lab/
-
-├── estudos/
-│   ├── fundamentos/
-│   ├── linux/
-│   ├── redes/
-│   └── seguranca/
-
-a0z-security-lab/
-
+│       ├── script.js
+│       ├── analisador.py
+│       └── regras.py
+│
+├── logs/
+│   └── eventos.log
+│
+├── testes/
+│   ├── test_analisador.py
+│   └── test_correlacao.py
+│
 ├── vulnerabilidades/
-
-a0z-security-lab/
-
+│   └── VUL-001-autenticacao-client-side.md
+│
+├── app.py
+├── .gitignore
 └── README.md
+```
 
-### Organização
+## 13. Validação e testes
 
-Os arquivos relacionados ao desenvolvimento da aplicação deverão permanecer separados dos arquivos de documentação, evidências e relatórios.
+Em 05/12/2026, foram executados dez testes automatizados, com resultado de dez testes aprovados.
 
-A aplicação, a documentação e as evidências deverão ser mantidas organizadas para facilitar manutenção, testes, análise e posterior publicação no GitHub.
+Os testes contemplaram:
+
+- Detecção de força bruta.
+- Detecção de Password Spraying.
+- Classificação de severidade.
+- Cenário positivo de correlação de eventos.
+
+**Observação técnica:** o teste de correlação ainda precisa ser aprimorado para importar diretamente a função original de `regras.py`, evitando manter uma implementação duplicada no arquivo de teste.
+
+Também foram realizados testes manuais de autenticação válida, rejeição de credenciais inválidas e encerramento de sessão.
+
+## 14. Limitações conhecidas
+
+- O analisador funciona sob demanda, não em monitoramento contínuo.
+- A análise depende do formato dos registros armazenados.
+- Registros antigos sem endereço IP não são processados pelo analisador atual.
+- A detecção de Password Spraying depende do marcador de grupo de teste.
+- A regra de múltiplas contas por IP considera o histórico completo, sem janela temporal.
+- Não há mecanismo de bloqueio automático de contas ou limitação de tentativas de login.
+- A cobertura dos testes de correlação precisa ser aprimorada.
+
+## 15. Evoluções planejadas
+
+- Aprimorar a cobertura dos testes automatizados.
+- Melhorar a padronização e validação dos eventos.
+- Desenvolver mecanismos adicionais de correlação.
+- Implementar análise mais estruturada dos eventos.
+- Estudar integração com Wazuh.
+- Evoluir o laboratório para aprofundar conhecimentos em SIEM e SOC.
+
+## 16. Considerações finais
+
+O A0Z Security Lab é um projeto educacional em evolução, desenvolvido para aplicar conhecimentos de Segurança da Informação por meio de implementação prática.
+
+Sua construção permite estudar autenticação, gerenciamento de sessões, registro de eventos, análise de logs, regras de detecção e correlação de eventos em um ambiente controlado.
+
+O projeto documenta tanto as funcionalidades implementadas quanto suas limitações e oportunidades de evolução.

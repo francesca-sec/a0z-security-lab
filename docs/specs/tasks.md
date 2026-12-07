@@ -59,4 +59,44 @@
 
 - [x] TASK-035 — Revisar documentação do projeto.
 - [x] TASK-036 — Revisar estrutura do repositório.
-- [ ] TASK-037 — Preparar publicação no GitHub.
+- [x] TASK-037 — Publicar o projeto no GitHub.
+
+## Evolução técnica — Flask e autenticação
+
+- [x] TASK-038 — Implementar servidor local com Flask.
+- [x] TASK-039 — Implementar autenticação com validação no servidor.
+- [x] TASK-040 — Implementar gerenciamento de sessão.
+- [x] TASK-041 — Configurar credenciais por variáveis de ambiente.
+- [x] TASK-042 — Implementar registro de eventos de autenticação.
+- [x] TASK-043 — Registrar endereço IP nos eventos.
+
+## Análise de logs e detecção
+
+- [x] TASK-044 — Desenvolver analisador de logs em Python.
+- [x] TASK-045 — Implementar detecção de força bruta.
+- [x] TASK-046 — Implementar detecção de Password Spraying com marcador de grupo de teste.
+- [x] TASK-047 — Implementar classificação de falhas por usuário.
+- [x] TASK-048 — Identificar tentativas em horários incomuns.
+- [x] TASK-049 — Identificar múltiplas contas associadas ao mesmo IP.
+- [x] TASK-050 — Implementar regra de correlação de eventos.
+
+## Testes automatizados
+
+- [x] TASK-051 — Criar testes automatizados para as regras de detecção.
+- [x] TASK-052 — Executar a suíte de testes automatizados.
+- [ ] TASK-053 — Fazer o teste de correlação importar a função original de regras.py.
+- [ ] TASK-054 — Ampliar os cenários de teste de correlação.
+
+## Robustez e manutenção
+
+- [ ] TASK-055 — Tratar ausência do arquivo de log.
+- [ ] TASK-056 — Tratar registros malformados.
+- [ ] TASK-057 — Revisar variáveis e importações não utilizadas.
+- [ ] TASK-058 — Padronizar o tratamento de registros antigos e atuais.
+
+## Evolução para SIEM e SOC
+
+- [ ] TASK-059 — Estudar os fundamentos de SIEM aplicados ao laboratório.
+- [ ] TASK-060 — Avaliar integração com Wazuh.
+- [ ] TASK-061 — Documentar a arquitetura de coleta e análise de eventos.
+- [ ] TASK-062 — Desenvolver melhorias na correlação e apresentação de alertas.

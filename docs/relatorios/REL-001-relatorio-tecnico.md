@@ -1,120 +1,176 @@
-# REL-001 — Relatorio Tecnico de Seguranca
+# REL-001 — Relatório Técnico de Segurança
 
-## 1. Identificacao
+## 1. Identificação
 
 - Projeto: A0Z Security Lab
-- Tipo: Laboratorio de Seguranca Web
-- Ambiente: Laboratorio local
-- Data: 25/08/2026
-- Status: Em desenvolvimento
+- Tipo: Laboratório de Segurança Web
+- Ambiente: Laboratório local controlado
+- Data do relatório original: 25/08/2026
+- Data da revisão documental: 05/12/2026
+- Status: Em evolução
 
 ## 2. Objetivo
 
-Este relatorio apresenta os resultados da analise de seguranca realizada no A0Z Security Lab.
+Este relatório apresenta a evolução técnica e os resultados da análise de segurança realizada no A0Z Security Lab.
 
-O objetivo da analise foi identificar, documentar e corrigir problemas de seguranca em uma aplicacao Web executada exclusivamente em ambiente local e controlado.
+O objetivo é identificar, documentar e corrigir problemas de segurança em uma aplicação Web executada exclusivamente em ambiente local e controlado, além de desenvolver recursos para registro e análise de eventos de autenticação.
 
 ## 3. Escopo
 
-A analise foi realizada sobre a aplicacao Web do laboratorio, incluindo:
+A análise contempla:
 
-- Formulario de login;
-- Validacao das entradas;
-- Autenticacao simulada;
-- Controle de acesso simulado;
-- Encerramento da sessao;
-- Tratamento das entradas fornecidas pelo usuario.
+- Interface Web de autenticação;
+- Validação das entradas;
+- Autenticação realizada no servidor;
+- Gerenciamento de sessões;
+- Controle de acesso à área restrita;
+- Encerramento da sessão;
+- Registro de eventos de autenticação;
+- Identificação de endereços IP;
+- Análise de logs;
+- Detecção de padrões suspeitos;
+- Testes funcionais e automatizados.
 
-Os testes foram realizados exclusivamente com dados ficticios.
+Os testes foram realizados no ambiente controlado do laboratório, utilizando dados fictícios.
 
-## 4. Vulnerabilidade identificada
+## 4. Vulnerabilidade identificada — VUL-001
 
-### VUL-001 — Autenticacao realizada no lado do cliente
+### VUL-001 — Autenticação realizada no lado do cliente
 
-A aplicacao utiliza JavaScript executado no navegador para realizar a autenticacao simulada.
+Na versão inicial, a aplicação utilizava JavaScript executado no navegador para realizar a autenticação simulada.
 
-As credenciais utilizadas pelo laboratorio sao definidas no codigo JavaScript do cliente.
+As credenciais eram definidas diretamente no código JavaScript do cliente.
 
-Essa abordagem nao deve ser utilizada como mecanismo de autenticacao real, pois o codigo executado no navegador pode ser analisado pelo usuario.
+Essa abordagem não oferece segurança adequada para autenticação, pois o código executado no navegador pode ser analisado pelo usuário.
 
-A vulnerabilidade foi registrada no arquivo:
+A vulnerabilidade foi documentada em:
 
-`VUL-001-autenticacao-client-side.md`
+`vulnerabilidades/VUL-001-autenticacao-client-side.md`
 
-## 5. Mitigacao implementada
+### Evolução da vulnerabilidade
 
-Foi implementada uma melhoria no tratamento das entradas fornecidas pelo usuario.
+A arquitetura de autenticação foi modificada. A validação das credenciais passou a ser realizada no servidor Flask, em vez de depender exclusivamente do JavaScript no navegador.
 
-A aplicacao passou a:
+A vulnerabilidade original permanece documentada como parte do histórico de desenvolvimento do laboratório.
 
-- Remover espacos desnecessarios do nome de usuario;
-- Validar campos obrigatorios;
-- Limitar o tamanho do nome de usuario;
-- Limitar o tamanho da senha;
-- Rejeitar entradas que ultrapassem os limites definidos;
-- Utilizar `textContent` para apresentar mensagens na interface.
+## 5. Mitigações e melhorias implementadas
 
-Essa melhoria reduz entradas inadequadas no laboratorio, mas nao transforma a autenticacao client-side em uma autenticacao segura de producao.
+A aplicação recebeu as seguintes melhorias:
 
-Uma implementacao real deveria utilizar autenticacao e controle de acesso no lado do servidor.
+- Implementação de servidor local com Python e Flask;
+- Validação de credenciais no servidor;
+- Configuração de credenciais por variáveis de ambiente;
+- Comparação de credenciais com `hmac.compare_digest`;
+- Gerenciamento de sessões;
+- Configuração de atributos de segurança dos cookies de sessão;
+- Validação de campos obrigatórios;
+- Limitação do tamanho do usuário e da senha;
+- Sanitização do nome de usuário registrado nos logs;
+- Registro de eventos de autenticação;
+- Registro do endereço IP associado aos eventos.
 
-## 6. Testes realizados
+Essas melhorias representam a evolução da arquitetura do laboratório, mas não significam que a aplicação esteja pronta para produção.
 
-Foram executados testes para verificar:
+## 6. Registro e análise de eventos
 
-- Campos vazios;
-- Entradas acima do limite;
-- Credenciais invalidas;
-- Credenciais validas;
-- Encerramento da sessao.
+Foi implementado um mecanismo de registro de eventos de autenticação em arquivo de log.
 
-Todos os testes foram aprovados apos a implementacao da mitigacao.
+O analisador desenvolvido em Python lê os registros e identifica padrões de comportamento.
 
-Os resultados foram registrados na evidencia:
+As regras implementadas incluem:
 
-`EVD-001-testes-autenticacao.md`
+| Regra | Condição de detecção |
+|---|---|
+| Força bruta | 10 ou mais falhas por IP em uma janela de 5 minutos |
+| Password Spraying | 3 ou mais contas distintas associadas ao mesmo IP e ao mesmo marcador de grupo, dentro de uma janela de 5 minutos |
+| Classificação de falhas | 5 ou mais falhas do mesmo usuário em 5 minutos geram classificação MEDIO |
+| Horário incomum | Falhas antes das 06h ou a partir das 22h |
+| Múltiplas contas | 3 ou mais contas associadas ao mesmo IP no histórico analisado |
+| Correlação | 10 ou mais eventos, 3 ou mais contas e pelo menos um horário incomum em uma janela de 5 minutos, agrupados por IP |
 
-### Resultado dos testes
+A detecção de Password Spraying depende do marcador de grupo de teste presente nos registros. O analisador agrupa as tentativas pelo endereço IP e pelo marcador antes de aplicar a regra de detecção.
+
+As funções de detecção de força bruta, Password Spraying, classificação de falhas e correlação estão implementadas em `regras.py`.
+
+A identificação de horários incomuns e de múltiplas contas associadas ao mesmo IP é realizada diretamente em `analisador.py`.
+
+A identificação de múltiplas contas considera o histórico analisado, sem janela temporal.
+
+## 7. Testes realizados
+
+### 7.1 Testes funcionais de autenticação
+
+Foram registrados cinco cenários:
 
 | Teste | Resultado |
 |---|---|
 | Campos vazios | APROVADO |
 | Entrada acima do limite | APROVADO |
-| Credenciais invalidas | APROVADO |
-| Credenciais validas | APROVADO |
-| Encerramento da sessao | APROVADO |
+| Credenciais inválidas | APROVADO |
+| Credenciais válidas | APROVADO |
+| Encerramento da sessão | APROVADO |
 
-Todos os testes foram reexecutados apos as alteracoes realizadas na aplicacao.
-Os resultados permaneceram conforme o comportamento esperado.
+Os resultados estão documentados em:
 
-## 7. Resultado
+`docs/evidencias/EVD-001-testes-autenticacao.md`
 
-A aplicacao permanece funcional apos as alteracoes realizadas.
+### 7.2 Testes automatizados das regras de detecção
 
-A autenticacao simulada continua funcionando no ambiente controlado.
+Em 05/12/2026, foram executados dez testes automatizados com unittest, utilizando pytest como executor.
 
-As entradas acima dos limites definidos sao rejeitadas.
+Resultado:
 
-O acesso a area restrita continua condicionado ao resultado da autenticacao simulada.
+- 10 testes aprovados;
+- 0 testes reprovados.
 
-O encerramento da sessao continua funcionando corretamente.
+Os testes contemplaram cenários de força bruta, Password Spraying, classificação de falhas e um cenário positivo de correlação.
 
-## 8. Limitacoes
+**Limitação identificada:** o teste de correlação possui uma implementação duplicada da regra no próprio arquivo de teste, em vez de importar diretamente a função original de `regras.py`. Essa inconsistência está pendente de correção.
 
-O A0Z Security Lab e uma aplicacao educacional executada localmente.
+## 8. Resultados da execução do analisador
 
-A autenticacao implementada nao deve ser considerada adequada para sistemas reais.
+Na execução realizada em 05/12/2026, o analisador apresentou alertas relacionados a:
 
-As credenciais utilizadas sao ficticias e destinadas exclusivamente ao laboratorio.
+- Password Spraying simulado;
+- Tentativa de autenticação em horário incomum;
+- Força bruta simulada;
+- Múltiplas contas associadas ao mesmo IP.
 
-Nenhum sistema de terceiros foi testado.
+Não foi identificado incidente crítico de correlação naquela execução.
 
-Nenhuma credencial real ou dado pessoal real foi utilizado.
+Os eventos utilizados pertencem ao ambiente local do laboratório. O endereço `127.0.0.1` representa o endereço de loopback local e os registros não representam ataques reais.
 
-## 9. Conclusao
+## 9. Limitações conhecidas
 
-A analise permitiu identificar uma limitacao de seguranca relacionada a autenticacao realizada no lado do cliente.
+O laboratório ainda apresenta limitações:
 
-Foram implementadas melhorias no tratamento das entradas e os testes foram reexecutados com resultados aprovados.
+- O analisador funciona sob demanda, sem monitoramento contínuo;
+- O processamento depende do formato dos registros;
+- Registros antigos sem endereço IP não são processados pelo analisador atual;
+- A detecção de Password Spraying depende do marcador de grupo de teste;
+- A identificação de múltiplas contas considera todo o histórico, sem janela temporal;
+- Não existe bloqueio automático de contas ou endereços IP;
+- Não foi implementado rate limiting no endpoint de login;
+- O analisador precisa de tratamento para ausência do arquivo de log e registros malformados;
+- O teste de correlação precisa ser aprimorado para validar diretamente a função original.
 
-O projeto permanece restrito ao ambiente controlado definido pela especificacao do A0Z Security Lab.
+## 10. Evoluções planejadas
+
+As próximas melhorias incluem:
+
+- Aprimorar os testes automatizados;
+- Melhorar a validação e o tratamento dos registros;
+- Aprimorar a correlação de eventos;
+- Organizar os resultados da análise;
+- Avaliar a integração com Wazuh;
+- Evoluir os estudos práticos relacionados a SIEM e SOC.
+
+## 11. Conclusão
+
+O A0Z Security Lab evoluiu de uma aplicação Web com autenticação simulada no cliente para uma aplicação com servidor Flask, autenticação validada no servidor, gerenciamento de sessões, registro de eventos e análise de logs.
+
+A implementação das regras de detecção permitiu desenvolver atividades práticas relacionadas à identificação de padrões suspeitos de autenticação.
+
+Os testes funcionais e automatizados apresentaram resultados aprovados, embora existam limitações técnicas e melhorias pendentes.
+
+O projeto permanece restrito ao ambiente educacional e controlado, servindo como base para o aprofundamento dos estudos em Segurança da Informação, SIEM e SOC.

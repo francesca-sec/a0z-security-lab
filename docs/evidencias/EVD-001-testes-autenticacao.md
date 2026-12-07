@@ -1,133 +1,143 @@
-# EVD-001 — Testes de Autenticacao
+# EVD-001 — Testes de Autenticação
 
-## Identificacao
+## 1. Identificação
 
 - ID: EVD-001
 - Projeto: A0Z Security Lab
-- Ambiente: Laboratorio local
-- Data: [25/08/2026]
-- Status: Concluida
+- Ambiente: Laboratório local controlado
+- Data registrada na evidência original: 25/08/2026
+- Data da revisão documental: 05/12/2026
+- Status: Concluída
 
-## Objetivo
+## 2. Objetivo
 
-Registrar os resultados dos testes realizados na autenticacao simulada da aplicacao.
+Registrar os resultados dos testes funcionais de autenticação da aplicação, incluindo validação de entradas, rejeição de credenciais inválidas, acesso autorizado e encerramento da sessão.
 
-## Testes realizados
+## 3. Ambiente de teste
+
+A aplicação utiliza:
+
+- Python e Flask no servidor.
+- HTML, CSS e JavaScript na interface.
+- Validação de credenciais no servidor.
+- Variáveis de ambiente para configuração das credenciais.
+- Sessões para controlar o acesso à área restrita.
+- Registro de eventos de autenticação em arquivo de log.
+
+Os testes foram realizados exclusivamente no ambiente local do laboratório, utilizando dados fictícios.
+
+## 4. Testes realizados
 
 ### TEST-001 — Campos vazios
 
-Entrada:
-
-- Usuario: vazio
+**Entrada:**
+- Usuário: vazio
 - Senha: vazia
 
-Resultado esperado:
+**Resultado esperado:**
 
-A aplicacao deve impedir o processamento.
+A aplicação deve impedir o processamento.
 
-Resultado obtido:
+**Resultado registrado:**
 
 `Preencha usuario e senha.`
 
-Status:
-
-APROVADO
+**Status:** APROVADO
 
 ---
 
 ### TEST-002 — Entrada acima do limite
 
-Entrada:
-
-- Usuario: mais de 50 caracteres
+**Entrada:**
+- Usuário: mais de 50 caracteres
 - Senha: teste
 
-Resultado esperado:
+**Resultado esperado:**
 
-A aplicacao deve rejeitar a entrada.
+A aplicação deve rejeitar a entrada.
 
-Resultado obtido:
+**Resultado registrado:**
 
 `Dados de entrada invalidos.`
 
-Status:
-
-APROVADO
+**Status:** APROVADO
 
 ---
 
-### TEST-003 — Credenciais invalidas
+### TEST-003 — Credenciais inválidas
 
-Entrada:
+**Entrada:**
+- Usuário: teste
+- Senha: senha incorreta
 
-- Usuario: teste
-- Senha: senhaerrada
+**Resultado esperado:**
 
-Resultado esperado:
+A autenticação deve ser rejeitada.
 
-A autenticacao deve ser rejeitada.
+**Resultado obtido:**
 
-Resultado obtido:
+- A autenticação foi rejeitada.
+- A aplicação retornou HTTP 401.
 
-`Autenticacao rejeitada.`
-
-Status:
-
-APROVADO
+**Status:** APROVADO
 
 ---
 
-### TEST-004 — Credenciais validas
+### TEST-004 — Credenciais válidas
 
-Entrada:
-
+**Entrada:**
 - Usuário: operador
-- Senha: [CREDENCIAL FICTÍCIA REMOVIDA]
+- Senha: credencial fictícia configurada no ambiente local.
 
-Resultado esperado:
+**Resultado esperado:**
 
-A autenticacao deve ser aceita e a area restrita deve ser apresentada.
+A autenticação deve ser aceita e a área restrita deve ser apresentada.
 
-Resultado obtido:
+**Resultado obtido:**
 
-`Autenticacao aceita.`
+- A autenticação foi aceita.
+- O Painel do Operador foi apresentado.
+- A sessão foi estabelecida.
 
-A area restrita foi apresentada.
-
-Status:
-
-APROVADO
+**Status:** APROVADO
 
 ---
 
-### TEST-005 — Encerramento da sessao
+### TEST-005 — Encerramento da sessão
 
-Acao:
+**Ação:**
 
-Clique no botao `SAIR`.
+Clique no botão `SAIR`.
 
-Resultado esperado:
+**Resultado esperado:**
 
-A area restrita deve desaparecer e a sessao simulada deve ser encerrada.
+A área restrita deve desaparecer e a sessão deve ser encerrada.
 
-Resultado obtido:
+**Resultado obtido:**
 
-A area restrita desapareceu, o formulario foi limpo e a mensagem `Sessao encerrada.` foi apresentada.
+- A área restrita desapareceu.
+- O formulário foi limpo.
+- A sessão foi encerrada.
 
-Status:
+**Status:** APROVADO
 
-APROVADO
+## 5. Resultado geral
 
-## Resultado geral
+Os cinco cenários funcionais registrados nesta evidência possuem resultado aprovado.
 
-Todos os testes registrados nesta evidencia foram executados com resultado aprovado.
+Os testes confirmam o comportamento esperado da autenticação, da rejeição de credenciais inválidas, do acesso autorizado e do encerramento da sessão no ambiente controlado.
 
-## Observacao
+## 6. Observações de segurança
 
-Os testes foram realizados exclusivamente no ambiente controlado do A0Z Security Lab utilizando dados ficticios.
+- As credenciais não são armazenadas diretamente no JavaScript.
+- A validação das credenciais é realizada no servidor Flask.
+- As credenciais são configuradas por variáveis de ambiente.
+- Os registros de autenticação são armazenados em arquivo de log.
+- Os testes utilizam dados fictícios.
+- Nenhuma senha real deve ser incluída nesta evidência ou publicada no repositório.
 
-As credenciais anteriormente definidas diretamente no JavaScript
-foram removidas da versão pública do projeto.
+## 7. Limitação do registro
 
-A evidência da vulnerabilidade foi preservada sem divulgar os
-valores utilizados no laboratório.
+Esta evidência documenta os testes funcionais de autenticação.
+
+Os testes automatizados das regras de detecção e da análise de logs são documentados separadamente.
