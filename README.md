@@ -319,3 +319,19 @@ Nenhum sistema de terceiros é alvo deste laboratório.
 Projeto independente desenvolvido para estudos práticos de Segurança da Informação, Segurança Web e análise de eventos de segurança.
 
 **A0Z Security Lab — Laboratório educacional de cibersegurança.**
+
+## Evidências visuais
+
+### 1. Tela de Login
+![Tela de Login](docs/evidencias/evidencias/login-a0z.png)
+
+### 2. Painel do Operador
+![Painel do Operador](docs/evidencias/evidencias/painel-operador.png)
+
+### 3. Análise de Logs
+![Análise de Logs](docs/evidencias/evidencias/analise-de-logs.png)
+
+### 4. Testes Automatizados
+![Testes Automatizados](docs/evidencias/evidencias/testes-automatizados.png)
+
+Resultado: 14 testes aprovados, sem falhas.
