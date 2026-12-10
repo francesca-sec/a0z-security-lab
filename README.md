@@ -2,6 +2,13 @@
 
 Laboratório educacional de Segurança da Informação desenvolvido em Python e Flask, com foco em autenticação, registro de eventos, análise de logs e identificação de comportamentos suspeitos.
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white">
+  <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white">
+  <img src="https://img.shields.io/badge/Security%20Lab-6A5ACD?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Tests-Passing-2E8B57?style=for-the-badge">
+</p>
+
 ## Sobre o projeto
 
 O **A0Z Security Lab** é um laboratório local desenvolvido para estudar conceitos de Segurança Web e Segurança da Informação em um ambiente controlado.
