@@ -329,16 +329,28 @@ Projeto independente desenvolvido para estudos práticos de Segurança da Inform
 
 ## Evidências visuais
 
-### 1. Tela de Login
-![Tela de Login](docs/evidencias/evidencias/login-a0z.png)
+<table>
+  <tr>
+    <td align="center">
+      <strong>1. Tela de Login</strong><br>
+      <img src="docs/evidencias/evidencias/login-a0z.png" width="100%">
+    </td>
+    <td align="center">
+      <strong>2. Painel do Operador</strong><br>
+      <img src="docs/evidencias/evidencias/painel-operador.png" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>3. Análise de Logs</strong><br>
+      <img src="docs/evidencias/evidencias/analise-de-logs.png" width="100%">
+    </td>
+    <td align="center">
+      <strong>4. Testes Automatizados</strong><br>
+      <img src="docs/evidencias/evidencias/testes-automatizados.png" width="100%">
+    </td>
+  </tr>
+</table>
 
-### 2. Painel do Operador
-![Painel do Operador](docs/evidencias/evidencias/painel-operador.png)
+**Resultado:** 14 testes aprovados, sem falhas.
 
-### 3. Análise de Logs
-![Análise de Logs](docs/evidencias/evidencias/analise-de-logs.png)
-
-### 4. Testes Automatizados
-![Testes Automatizados](docs/evidencias/evidencias/testes-automatizados.png)
-
-Resultado: 14 testes aprovados, sem falhas.
